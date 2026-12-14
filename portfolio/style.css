@@ -1,0 +1,68 @@
+:root{--bg:#070b1a;--card:#ffffff0b;--line:#ffffff1f;--text:#eef1ff;--mute:#a9b1d0;--grad:linear-gradient(120deg,#2f6bff,#8b45e8)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:radial-gradient(circle at 85% 0,#3b1d7a66,transparent 40%),radial-gradient(circle at 0 40%,#10317a55,transparent 35%),var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Sora,system-ui,sans-serif;line-height:1.25}
+h1{font-size:clamp(3rem,9vw,5.5rem)}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:24px}
+h3{font-size:1.1rem;margin:8px 0}
+p{color:var(--mute);margin:10px 0;max-width:68ch}
+a{color:inherit;text-decoration:none}
+
+header{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#070b1ae6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header nav{display:flex;gap:16px;align-items:center}
+nav a.active{color:#a78bfa}
+#menu{display:none;background:none;border:0;color:var(--text);font-size:1.5rem}
+
+section{max-width:1100px;margin:auto;padding:72px 5%}
+#home{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;min-height:85vh}
+#home img{width:100%;height:auto;border-radius:200px 200px 24px 24px;border:2px solid #8b45e8;box-shadow:0 0 60px #5b3bff66}
+.role{font-size:1.4rem;margin:4px 0;color:#9db4ff}
+.quote{font-size:1.2rem;color:var(--text)}
+.badge,.tag{display:inline-block;border:1px solid #f5b94255;color:#f5c66b;border-radius:99px;padding:2px 12px;font-size:.8rem}
+.badge,.tag.ok{border-color:#4ade8055;color:#6ee7a0}
+
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.icons{font-size:1.7rem;color:#9db4ff}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--grad);border:0;border-radius:10px;padding:10px 20px;color:#fff;font:600 .95rem Inter,sans-serif;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.ghost{background:none;border:1px solid var(--line)}
+.off{opacity:.5;cursor:not-allowed}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:24px 0}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .25s,transform .25s}
+div.card:hover,article:hover{border-color:#8b45e8;transform:translateY(-4px)}
+.card>i{font-size:1.8rem;color:#8ea6ff}
+.card small{display:block;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:12px 0}
+.chips li{border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:.85rem}
+.big li{font-size:1.1rem;background:var(--grad);padding:8px 18px}
+.thumb{display:grid;place-items:center;height:180px;border-radius:12px;font-size:4rem;background:linear-gradient(135deg,#132a6b,#4c1d95)}
+.thumb.b{background:linear-gradient(135deg,#3b1d6e,#0f4c81)}
+.list{padding-left:18px;color:var(--mute)}
+
+.timeline{list-style:none;border-left:2px solid #6d4aff}
+.timeline li{position:relative;padding:0 0 28px 24px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:#8b45e8;box-shadow:0 0 12px #8b45e8}
+
+form{max-width:640px;display:grid;gap:12px}
+input,textarea{width:100%;background:#0d1330;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);font:inherit}
+label small{color:#ff8f9c!important}
+:focus-visible{outline:2px solid #a78bfa}
+
+footer{text-align:center;padding:40px 5%;border-top:1px solid var(--line)}
+footer p{margin-inline:auto}
+footer nav,footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:18px}
+
+.js .reveal{opacity:0;transform:translateY(20px);transition:.6s}
+.js .reveal.show{opacity:1;transform:none}
+
+@media(max-width:960px){
+  #menu{display:block}
+  header nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:20px;background:#070b1a}
+  header nav.open{display:flex}
+  #home{grid-template-columns:1fr}
+  #home img{max-width:360px;margin:auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
